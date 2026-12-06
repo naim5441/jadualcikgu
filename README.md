@@ -4,6 +4,16 @@ JadualCikgu AI is a Bahasa Melayu PWA for configuring a school's teaching alloca
 
 The **Jana jadual dengan AI** workflow searches official Malaysian curriculum sources by programme and grade, then searches for public school data. Administrators can edit and approve individual suggestions, enter remaining data in bulk, review school hours and generate a draft. The solver uses confirmed teaching allocations.
 
+## Screenshots
+
+Mobile views of the school dashboard, teacher timetable and print studio, captured with fictional demo data. [Open the demo](https://erp.fluffyfa.my/jadualcikgu/?demo=1)
+
+<p>
+  <img src="docs/screenshots/ringkasan-sekolah.png" width="235" alt="Ringkasan sekolah showing record counts and a class timetable preview">
+  <img src="docs/screenshots/jadual-guru.png" width="235" alt="Jadual guru showing the current lesson and day and week controls">
+  <img src="docs/screenshots/studio-cetak.png" width="235" alt="Studio cetak showing template selection, class and day filters, and the PDF A3 action">
+</p>
+
 ## Local setup
 
 Use Python 3.12. From this directory, run:
