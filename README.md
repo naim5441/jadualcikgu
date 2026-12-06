@@ -1,8 +1,13 @@
 # JadualCikgu AI
 
-JadualCikgu AI is a Bahasa Melayu PWA for configuring a school's teaching allocations, solving weekly timetables and printing branded A3 class schedules. The public demonstration uses fictional data. The live pilot uses invitation-only school workspaces and teacher accounts. Pupils can open a revocable link to read a teacher's latest published timetable and per-lesson notes.
+JadualCikgu AI helps teachers and school administrators spend less time preparing timetables. The Bahasa Melayu app helps the school research curriculum requirements, plan teaching loads and turn approved allocations into a weekly timetable. Teachers can open their own schedule in **Jadual Saya**, add notes to lessons and share a read-only timetable with pupils.
 
-The **Jana jadual dengan AI** workflow searches official Malaysian curriculum sources by programme and grade, then searches for public school data. Administrators can edit and approve individual suggestions, enter remaining data in bulk, review school hours and generate a draft. The solver uses confirmed teaching allocations.
+## How AI helps the school
+
+- **Find school and curriculum information.** In **Jana jadual dengan AI**, administrators can search public school information and look up official Malaysian curriculum sources by programme and grade, including KSSR, KSSM, PPKI and KAFA. They can check the sources and edit individual suggestions before saving them.
+- **Review teaching loads.** **Cadangkan agihan dengan AI** uses approved weekly targets and existing teaching records to suggest allocations. The workspace checks the proposed workload against available periods and shows where the administrator needs to supply missing details.
+- **Ask planning questions.** Administrators can ask **Pembantu AI** questions such as “How can I balance teaching hours across teachers who cover several classes?”
+- **Generate a timetable draft.** The timetable solver uses confirmed allocations and checks for teacher, class and room conflicts. Administrators can review, adjust and publish the draft, then export an A3 class timetable from **Studio cetak**.
 
 ## Screenshots
 
