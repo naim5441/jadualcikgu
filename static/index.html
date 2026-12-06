@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#183a32">
+  <title>JadualCikgu AI</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./personal-schedule.js" defer></script>
+  <script src="./app.js" defer></script>
+  <script src="./scan.js" defer></script>
+</head>
+<body class="access-view">
+  <aside class="sidebar" id="sidebar" hidden inert>
+    <div class="brand"><img src="./icon-192.png" alt=""><div>JadualCikgu<span>AI</span><small>Ruang kerja sekolah</small></div></div>
+    <button type="button" class="ghost drawer-close" id="close-menu" aria-label="Tutup menu">×</button>
+    <nav id="navigation" aria-label="Menu utama"></nav>
+    <div class="sidebar-bottom">
+      <button type="button" id="install" class="install-action" hidden>
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5 M4 15v5h16v-5"/></svg>
+        Pasang aplikasi
+      </button>
+      <div id="account"></div>
+    </div>
+  </aside>
+  <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true" hidden></div>
+  <div class="workspace">
+    <header class="topbar" hidden>
+      <button class="ghost mobile-menu" id="menu" aria-label="Buka menu" aria-expanded="false" aria-controls="sidebar">☰</button>
+      <div class="breadcrumb"><span>Ruang kerja</span><b id="breadcrumb">Ringkasan</b></div>
+      <div id="mode"></div>
+    </header>
+    <main id="content" tabindex="-1"><p class="loading">Memuatkan ruang kerja…</p></main>
+    <footer>JadualCikgu AI · Perintis</footer>
+  </div>
+  <dialog id="modal"></dialog>
+  <div id="notification" aria-live="polite" role="status" hidden></div>
+</body>
+</html>

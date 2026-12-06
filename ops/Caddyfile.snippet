@@ -1,0 +1,8 @@
+    # JadualCikgu AI (standalone)
+    redir /jadualcikgu /jadualcikgu/ 308
+    handle /jadualcikgu/* {
+        request_body {
+            max_size 1500000
+        }
+        reverse_proxy jadualcikgu:8785
+    }

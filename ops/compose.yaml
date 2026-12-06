@@ -1,0 +1,42 @@
+name: jadualcikgu
+services:
+  jadualcikgu:
+    image: ${JADUAL_IMAGE:-jadualcikgu:0.1.0}
+    user: 10001:10001
+    init: true
+    read_only: true
+    restart: unless-stopped
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 384m
+    memswap_limit: 448m
+    cpus: 0.65
+    pids_limit: 50
+    environment:
+      APP_ORIGIN: ${APP_ORIGIN:?Set APP_ORIGIN to the public HTTPS origin}
+      APP_PREFIX: ${APP_PREFIX:-/jadualcikgu}
+      DATABASE_PATH: /data/jadualcikgu.db
+      DEEPSEEK_BASE_URL: https://api.deepseek.com
+      DEEPSEEK_DEFAULT_MODEL: deepseek-flash
+      DEEPSEEK_KEY_FILE: /run/secrets/deepseek-key
+    volumes:
+      - records:/data
+      - /opt/jadualcikgu/config/deepseek-key:/run/secrets/deepseek-key:ro
+    tmpfs:
+      - /tmp:size=8m,mode=1777
+    networks: [edge]
+    healthcheck:
+      test: [CMD-SHELL, "python -c 'import os,urllib.request; urllib.request.urlopen(\"http://127.0.0.1:8785\"+os.environ[\"APP_PREFIX\"]+\"/api/health\",timeout=3).read()'"]
+      interval: 30s
+      timeout: 4s
+      retries: 3
+      start_period: 15s
+    logging:
+      driver: local
+      options: {max-size: "4m", max-file: "2"}
+volumes:
+  records:
+networks:
+  edge:
+    external: true
+    name: ${EDGE_NETWORK:-fluffyfa-erp_default}

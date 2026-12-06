@@ -1,0 +1,2519 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "JadualCikgu AI",
+    "version": "0.3.24"
+  },
+  "paths": {
+    "/jadualcikgu/api/register": {
+      "post": {
+        "summary": "Register",
+        "operationId": "register_jadualcikgu_api_register_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Registration"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jadualcikgu/api/login": {
+      "post": {
+        "summary": "Login",
+        "operationId": "login_jadualcikgu_api_login_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Credentials"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jadualcikgu/api/logout": {
+      "post": {
+        "summary": "Logout",
+        "operationId": "logout_jadualcikgu_api_logout_post",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jadualcikgu/api/me": {
+      "get": {
+        "summary": "Whoami",
+        "operationId": "whoami_jadualcikgu_api_me_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jadualcikgu/api/workspace": {
+      "get": {
+        "summary": "Workspace",
+        "operationId": "workspace_jadualcikgu_api_workspace_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Save",
+        "operationId": "save_jadualcikgu_api_workspace_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Save"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jadualcikgu/api/logo": {
+      "get": {
+        "summary": "School Logo",
+        "operationId": "school_logo_jadualcikgu_api_logo_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Logo",
+        "operationId": "logo_jadualcikgu_api_logo_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Upload"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jadualcikgu/api/generate": {
+      "post": {
+        "summary": "Generate",
+        "operationId": "generate_jadualcikgu_api_generate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Revision"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jadualcikgu/api/setup/generate": {
+      "post": {
+        "summary": "Setup Generate",
+        "operationId": "setup_generate_jadualcikgu_api_setup_generate_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfirmedGeneration"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jadualcikgu/api/draft": {
+      "put": {
+        "summary": "Edit",
+        "operationId": "edit_jadualcikgu_api_draft_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Edit"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jadualcikgu/api/publish": {
+      "post": {
+        "summary": "Publish",
+        "operationId": "publish_jadualcikgu_api_publish_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Revision"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jadualcikgu/api/assistant": {
+      "post": {
+        "summary": "Assistant",
+        "operationId": "assistant_jadualcikgu_api_assistant_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Ask"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jadualcikgu/api/allocations/advice": {
+      "post": {
+        "summary": "Allocation Advice",
+        "operationId": "allocation_advice_jadualcikgu_api_allocations_advice_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AllocationAdvice"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jadualcikgu/api/allocations/merges": {
+      "post": {
+        "summary": "Suggest Merges",
+        "operationId": "suggest_merges_jadualcikgu_api_allocations_merges_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Revision"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jadualcikgu/api/allocations/suggest": {
+      "post": {
+        "summary": "Suggest Allocations",
+        "operationId": "suggest_allocations_jadualcikgu_api_allocations_suggest_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SuggestAllocations"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jadualcikgu/api/allocations/confirm": {
+      "post": {
+        "summary": "Confirm Allocations",
+        "operationId": "confirm_allocations_jadualcikgu_api_allocations_confirm_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConfirmAllocations"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jadualcikgu/api/discover": {
+      "post": {
+        "summary": "Discover",
+        "operationId": "discover_jadualcikgu_api_discover_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Discover"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jadualcikgu/api/setup/discover": {
+      "post": {
+        "summary": "Setup Discover",
+        "operationId": "setup_discover_jadualcikgu_api_setup_discover_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SetupDiscover"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jadualcikgu/api/setup/curriculum": {
+      "post": {
+        "summary": "Curriculum",
+        "operationId": "curriculum_jadualcikgu_api_setup_curriculum_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CurriculumSearch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jadualcikgu/api/demo": {
+      "get": {
+        "summary": "Demonstration",
+        "operationId": "demonstration_jadualcikgu_api_demo_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jadualcikgu/api/setup/scan": {
+      "post": {
+        "summary": "Scan Document",
+        "operationId": "scan_document_jadualcikgu_api_setup_scan_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DocumentScan"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jadualcikgu/api/demo.pdf": {
+      "get": {
+        "summary": "Demo Pdf",
+        "operationId": "demo_pdf_jadualcikgu_api_demo_pdf_get",
+        "parameters": [
+          {
+            "name": "group",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Group"
+            }
+          },
+          {
+            "name": "template",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "hijau",
+                "garis",
+                "senja"
+              ],
+              "type": "string",
+              "default": "hijau",
+              "title": "Template"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jadualcikgu/api/timetable/versions/{version}": {
+      "get": {
+        "summary": "Version Classes",
+        "operationId": "version_classes_jadualcikgu_api_timetable_versions__version__get",
+        "parameters": [
+          {
+            "name": "version",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Version"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jadualcikgu/api/timetable/relief": {
+      "post": {
+        "summary": "Relief Preview",
+        "operationId": "relief_preview_jadualcikgu_api_timetable_relief_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReliefPreview"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jadualcikgu/api/timetable.pdf": {
+      "get": {
+        "summary": "Workspace Pdf",
+        "operationId": "workspace_pdf_jadualcikgu_api_timetable_pdf_get",
+        "parameters": [
+          {
+            "name": "group",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Group"
+            }
+          },
+          {
+            "name": "template",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "hijau",
+                "garis",
+                "senja"
+              ],
+              "type": "string",
+              "default": "hijau",
+              "title": "Template"
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Version"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jadualcikgu/api/teacher": {
+      "get": {
+        "summary": "Teacher View",
+        "operationId": "teacher_view_jadualcikgu_api_teacher_get",
+        "parameters": [
+          {
+            "name": "teacher_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Teacher Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jadualcikgu/api/teacher/admin-access": {
+      "put": {
+        "summary": "Set Teacher Admin Access",
+        "operationId": "set_teacher_admin_access_jadualcikgu_api_teacher_admin_access_put",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TeacherAdminAccess"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jadualcikgu/api/teacher/note": {
+      "put": {
+        "summary": "Save Teacher Note",
+        "operationId": "save_teacher_note_jadualcikgu_api_teacher_note_put",
+        "parameters": [
+          {
+            "name": "teacher_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Teacher Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TeacherNote"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jadualcikgu/api/teacher/photo": {
+      "get": {
+        "summary": "Teacher Photo",
+        "operationId": "teacher_photo_jadualcikgu_api_teacher_photo_get",
+        "parameters": [
+          {
+            "name": "teacher_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Teacher Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Upload Teacher Photo",
+        "operationId": "upload_teacher_photo_jadualcikgu_api_teacher_photo_put",
+        "parameters": [
+          {
+            "name": "teacher_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Teacher Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TeacherPhoto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete Teacher Photo",
+        "operationId": "delete_teacher_photo_jadualcikgu_api_teacher_photo_delete",
+        "parameters": [
+          {
+            "name": "teacher_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Teacher Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jadualcikgu/api/teacher/invite": {
+      "post": {
+        "summary": "Invite Teacher",
+        "operationId": "invite_teacher_jadualcikgu_api_teacher_invite_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TeacherInvite"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jadualcikgu/api/teacher/register": {
+      "post": {
+        "summary": "Register Teacher",
+        "operationId": "register_teacher_jadualcikgu_api_teacher_register_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TeacherRegistration"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jadualcikgu/api/teacher/share": {
+      "post": {
+        "summary": "Share Teacher",
+        "operationId": "share_teacher_jadualcikgu_api_teacher_share_post",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TeacherTarget"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Revoke Teacher Share",
+        "operationId": "revoke_teacher_share_jadualcikgu_api_teacher_share_delete",
+        "parameters": [
+          {
+            "name": "teacher_id",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Teacher Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jadualcikgu/api/shared": {
+      "get": {
+        "summary": "Public Teacher Share",
+        "operationId": "public_teacher_share_jadualcikgu_api_shared_get",
+        "parameters": [
+          {
+            "name": "x-jadual-share",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "",
+              "title": "X-Jadual-Share"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/jadualcikgu/api/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_jadualcikgu_api_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AllocationAdvice": {
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Revision"
+          },
+          "assignments": {
+            "items": {
+              "$ref": "#/components/schemas/Assignment"
+            },
+            "type": "array",
+            "maxItems": 1000,
+            "title": "Assignments"
+          },
+          "focus": {
+            "items": {
+              "prefixItems": [
+                {
+                  "type": "string",
+                  "enum": [
+                    "Kelas",
+                    "Guru",
+                    "Bilik"
+                  ]
+                },
+                {
+                  "type": "string",
+                  "maxLength": 100,
+                  "minLength": 1
+                }
+              ],
+              "type": "array",
+              "maxItems": 2,
+              "minItems": 2
+            },
+            "type": "array",
+            "maxItems": 8,
+            "title": "Focus"
+          }
+        },
+        "type": "object",
+        "required": [
+          "revision",
+          "assignments"
+        ],
+        "title": "AllocationAdvice"
+      },
+      "Ask": {
+        "properties": {
+          "question": {
+            "type": "string",
+            "maxLength": 850,
+            "minLength": 3,
+            "title": "Question"
+          }
+        },
+        "type": "object",
+        "required": [
+          "question"
+        ],
+        "title": "Ask"
+      },
+      "Assignment": {
+        "properties": {
+          "group": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Group"
+          },
+          "teacher": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Teacher"
+          },
+          "subject": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Subject"
+          },
+          "room": {
+            "type": "string",
+            "maxLength": 100,
+            "title": "Room",
+            "default": ""
+          },
+          "count": {
+            "type": "integer",
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "group",
+          "teacher",
+          "subject",
+          "count"
+        ],
+        "title": "Assignment"
+      },
+      "ConfirmAllocations": {
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Revision"
+          },
+          "suggestions": {
+            "items": {
+              "$ref": "#/components/schemas/Suggestion"
+            },
+            "type": "array",
+            "maxItems": 600,
+            "minItems": 1,
+            "title": "Suggestions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "revision",
+          "suggestions"
+        ],
+        "title": "ConfirmAllocations"
+      },
+      "ConfirmedGeneration": {
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Revision"
+          },
+          "confirmed": {
+            "type": "boolean",
+            "const": true,
+            "title": "Confirmed"
+          },
+          "allow_partial": {
+            "type": "boolean",
+            "title": "Allow Partial",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "revision",
+          "confirmed"
+        ],
+        "title": "ConfirmedGeneration"
+      },
+      "Credentials": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "maxLength": 160,
+            "title": "Email"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 12,
+            "title": "Password"
+          }
+        },
+        "type": "object",
+        "required": [
+          "email",
+          "password"
+        ],
+        "title": "Credentials"
+      },
+      "CurriculumSearch": {
+        "properties": {
+          "programme": {
+            "type": "string",
+            "maxLength": 35,
+            "title": "Programme"
+          },
+          "level": {
+            "type": "string",
+            "maxLength": 25,
+            "title": "Level"
+          },
+          "year": {
+            "type": "integer",
+            "maximum": 2100.0,
+            "minimum": 2020.0,
+            "title": "Year"
+          },
+          "state": {
+            "type": "string",
+            "maxLength": 45,
+            "title": "State",
+            "default": ""
+          },
+          "variant": {
+            "type": "string",
+            "maxLength": 55,
+            "title": "Variant",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "programme",
+          "level",
+          "year"
+        ],
+        "title": "CurriculumSearch"
+      },
+      "CurriculumSubject": {
+        "properties": {
+          "group": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Group"
+          },
+          "subject": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Subject"
+          },
+          "programme": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Programme"
+          },
+          "level": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Level"
+          },
+          "year": {
+            "type": "integer",
+            "maximum": 2100.0,
+            "minimum": 2020.0,
+            "title": "Year"
+          },
+          "source": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ReviewedSource"
+              },
+              {
+                "$ref": "#/components/schemas/ScannedSource"
+              }
+            ],
+            "title": "Source"
+          },
+          "amount": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 10000.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amount"
+          },
+          "unit": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "minit/minggu",
+                  "jam/minggu",
+                  "waktu/minggu",
+                  "minit/tahun",
+                  "jam/tahun",
+                  "waktu/tahun"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Unit"
+          },
+          "check_weekly": {
+            "type": "boolean",
+            "title": "Check Weekly",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "group",
+          "subject",
+          "programme",
+          "level",
+          "year",
+          "source"
+        ],
+        "title": "CurriculumSubject"
+      },
+      "Day": {
+        "properties": {
+          "day": {
+            "type": "integer",
+            "maximum": 6.0,
+            "minimum": 0.0,
+            "title": "Day"
+          },
+          "start": {
+            "type": "string",
+            "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+            "title": "Start",
+            "default": "07:30"
+          },
+          "end": {
+            "type": "string",
+            "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+            "title": "End",
+            "default": "13:00"
+          },
+          "break_start": {
+            "type": "string",
+            "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+            "title": "Break Start",
+            "default": "10:00"
+          },
+          "break_end": {
+            "type": "string",
+            "pattern": "^(?:[01]\\d|2[0-3]):[0-5]\\d$",
+            "title": "Break End",
+            "default": "10:30"
+          }
+        },
+        "type": "object",
+        "required": [
+          "day"
+        ],
+        "title": "Day"
+      },
+      "Discover": {
+        "properties": {
+          "school": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 3,
+            "title": "School"
+          },
+          "location": {
+            "type": "string",
+            "maxLength": 100,
+            "title": "Location",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "school"
+        ],
+        "title": "Discover"
+      },
+      "DocumentScan": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "teachers",
+              "curriculum",
+              "timetable"
+            ],
+            "title": "Kind"
+          },
+          "image": {
+            "type": "string",
+            "maxLength": 1333336,
+            "minLength": 1,
+            "title": "Image"
+          },
+          "script": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "rumi",
+              "jawi"
+            ],
+            "title": "Script",
+            "default": "auto"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "image"
+        ],
+        "title": "DocumentScan"
+      },
+      "Edit": {
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Revision"
+          },
+          "lessons": {
+            "items": {
+              "$ref": "#/components/schemas/Placement"
+            },
+            "type": "array",
+            "maxItems": 5000,
+            "title": "Lessons"
+          }
+        },
+        "type": "object",
+        "required": [
+          "revision",
+          "lessons"
+        ],
+        "title": "Edit"
+      },
+      "Group": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "mentor": {
+            "type": "string",
+            "maxLength": 100,
+            "title": "Mentor",
+            "default": ""
+          },
+          "leader": {
+            "type": "string",
+            "maxLength": 100,
+            "title": "Leader",
+            "default": ""
+          },
+          "assistant": {
+            "type": "string",
+            "maxLength": 100,
+            "title": "Assistant",
+            "default": ""
+          },
+          "fields": {
+            "additionalProperties": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "propertyNames": {
+              "maxLength": 100,
+              "minLength": 1
+            },
+            "type": "object",
+            "maxProperties": 4,
+            "title": "Fields"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "Group"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "Placement": {
+        "properties": {
+          "assignment": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Assignment"
+          },
+          "day": {
+            "type": "integer",
+            "maximum": 6.0,
+            "minimum": 0.0,
+            "title": "Day"
+          },
+          "start": {
+            "type": "integer",
+            "exclusiveMaximum": 1440.0,
+            "minimum": 0.0,
+            "title": "Start"
+          },
+          "end": {
+            "type": "integer",
+            "maximum": 1440.0,
+            "minimum": 1.0,
+            "title": "End"
+          }
+        },
+        "type": "object",
+        "required": [
+          "assignment",
+          "day",
+          "start",
+          "end"
+        ],
+        "title": "Placement"
+      },
+      "Preference": {
+        "properties": {
+          "group": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Group"
+          },
+          "subject": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Subject"
+          },
+          "teacher_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-f0-9]{32}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Teacher Id"
+          },
+          "target": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 30000.0,
+                "minimum": 1.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target"
+          }
+        },
+        "type": "object",
+        "required": [
+          "group",
+          "subject"
+        ],
+        "title": "Preference"
+      },
+      "Registration": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "maxLength": 160,
+            "title": "Email"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 12,
+            "title": "Password"
+          },
+          "code": {
+            "type": "string",
+            "maxLength": 43,
+            "minLength": 43,
+            "title": "Code"
+          },
+          "school": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "School"
+          }
+        },
+        "type": "object",
+        "required": [
+          "email",
+          "password",
+          "code",
+          "school"
+        ],
+        "title": "Registration"
+      },
+      "ReliefPreview": {
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Revision"
+          },
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day"
+          },
+          "absent": {
+            "items": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{32}$"
+            },
+            "type": "array",
+            "maxItems": 150,
+            "minItems": 1,
+            "title": "Absent"
+          }
+        },
+        "type": "object",
+        "required": [
+          "revision",
+          "day",
+          "absent"
+        ],
+        "title": "ReliefPreview"
+      },
+      "ReviewedSource": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Title"
+          },
+          "url": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "url"
+        ],
+        "title": "ReviewedSource"
+      },
+      "Revision": {
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Revision"
+          }
+        },
+        "type": "object",
+        "required": [
+          "revision"
+        ],
+        "title": "Revision"
+      },
+      "Save": {
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Revision"
+          },
+          "data": {
+            "$ref": "#/components/schemas/Workspace"
+          }
+        },
+        "type": "object",
+        "required": [
+          "revision",
+          "data"
+        ],
+        "title": "Save"
+      },
+      "ScannedSource": {
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "scan",
+            "title": "Kind"
+          },
+          "title": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "Title"
+          }
+        },
+        "type": "object",
+        "required": [
+          "kind",
+          "title"
+        ],
+        "title": "ScannedSource"
+      },
+      "SetupDiscover": {
+        "properties": {
+          "school": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 3,
+            "title": "School"
+          },
+          "location": {
+            "type": "string",
+            "maxLength": 100,
+            "title": "Location",
+            "default": ""
+          },
+          "teachers_only": {
+            "type": "boolean",
+            "title": "Teachers Only",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "school"
+        ],
+        "title": "SetupDiscover"
+      },
+      "SuggestAllocations": {
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Revision"
+          },
+          "groups": {
+            "items": {
+              "type": "string",
+              "maxLength": 100,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 60,
+            "minItems": 1,
+            "title": "Groups"
+          },
+          "preferences": {
+            "items": {
+              "$ref": "#/components/schemas/Preference"
+            },
+            "type": "array",
+            "maxItems": 600,
+            "title": "Preferences"
+          }
+        },
+        "type": "object",
+        "required": [
+          "revision",
+          "groups"
+        ],
+        "title": "SuggestAllocations"
+      },
+      "Suggestion": {
+        "properties": {
+          "group": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Group"
+          },
+          "subject": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Subject"
+          },
+          "teacher_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$",
+            "title": "Teacher Id"
+          },
+          "count": {
+            "type": "integer",
+            "maximum": 50.0,
+            "minimum": 1.0,
+            "title": "Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "group",
+          "subject",
+          "teacher_id",
+          "count"
+        ],
+        "title": "Suggestion"
+      },
+      "Teacher": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Name"
+          },
+          "id": {
+            "type": "string",
+            "pattern": "^(?:[a-f0-9]{32})?$",
+            "title": "Id",
+            "default": ""
+          },
+          "days_off": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "maxItems": 7,
+            "title": "Days Off"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "title": "Teacher"
+      },
+      "TeacherAdminAccess": {
+        "properties": {
+          "teacher_id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{32}$",
+            "title": "Teacher Id"
+          },
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled"
+          }
+        },
+        "type": "object",
+        "required": [
+          "teacher_id",
+          "enabled"
+        ],
+        "title": "TeacherAdminAccess"
+      },
+      "TeacherInvite": {
+        "properties": {
+          "teacher_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-f0-9]{32}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Teacher Id"
+          },
+          "email": {
+            "type": "string",
+            "maxLength": 160,
+            "title": "Email"
+          }
+        },
+        "type": "object",
+        "required": [
+          "email"
+        ],
+        "title": "TeacherInvite"
+      },
+      "TeacherNote": {
+        "properties": {
+          "version": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Version"
+          },
+          "day": {
+            "type": "integer",
+            "maximum": 6.0,
+            "minimum": 0.0,
+            "title": "Day"
+          },
+          "start": {
+            "type": "integer",
+            "exclusiveMaximum": 1440.0,
+            "minimum": 0.0,
+            "title": "Start"
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 1500,
+            "title": "Note"
+          }
+        },
+        "type": "object",
+        "required": [
+          "version",
+          "day",
+          "start",
+          "note"
+        ],
+        "title": "TeacherNote"
+      },
+      "TeacherPhoto": {
+        "properties": {
+          "image": {
+            "type": "string",
+            "maxLength": 1400000,
+            "title": "Image"
+          }
+        },
+        "type": "object",
+        "required": [
+          "image"
+        ],
+        "title": "TeacherPhoto"
+      },
+      "TeacherRegistration": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "maxLength": 160,
+            "title": "Email"
+          },
+          "password": {
+            "type": "string",
+            "maxLength": 128,
+            "minLength": 12,
+            "title": "Password"
+          },
+          "code": {
+            "type": "string",
+            "maxLength": 43,
+            "minLength": 43,
+            "title": "Code"
+          }
+        },
+        "type": "object",
+        "required": [
+          "email",
+          "password",
+          "code"
+        ],
+        "title": "TeacherRegistration"
+      },
+      "TeacherTarget": {
+        "properties": {
+          "teacher_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^[a-f0-9]{32}$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Teacher Id"
+          }
+        },
+        "type": "object",
+        "title": "TeacherTarget"
+      },
+      "Upload": {
+        "properties": {
+          "revision": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Revision"
+          },
+          "image": {
+            "type": "string",
+            "maxLength": 1400000,
+            "title": "Image"
+          }
+        },
+        "type": "object",
+        "required": [
+          "revision",
+          "image"
+        ],
+        "title": "Upload"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "Workspace": {
+        "properties": {
+          "school": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "School"
+          },
+          "year": {
+            "type": "integer",
+            "maximum": 2100.0,
+            "minimum": 2020.0,
+            "title": "Year"
+          },
+          "location": {
+            "type": "string",
+            "maxLength": 100,
+            "title": "Location",
+            "default": ""
+          },
+          "source": {
+            "type": "string",
+            "maxLength": 1000,
+            "title": "Source",
+            "default": ""
+          },
+          "reviewed_sources": {
+            "items": {
+              "$ref": "#/components/schemas/ReviewedSource"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "title": "Reviewed Sources"
+          },
+          "curriculum": {
+            "items": {
+              "$ref": "#/components/schemas/CurriculumSubject"
+            },
+            "type": "array",
+            "maxItems": 600,
+            "title": "Curriculum"
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$",
+            "title": "Color",
+            "default": "#254d43"
+          },
+          "period": {
+            "type": "integer",
+            "maximum": 90.0,
+            "minimum": 20.0,
+            "title": "Period",
+            "default": 30
+          },
+          "ai_context": {
+            "type": "boolean",
+            "title": "Ai Context",
+            "default": false
+          },
+          "days": {
+            "items": {
+              "$ref": "#/components/schemas/Day"
+            },
+            "type": "array",
+            "maxItems": 7,
+            "minItems": 1,
+            "title": "Days"
+          },
+          "groups": {
+            "items": {
+              "$ref": "#/components/schemas/Group"
+            },
+            "type": "array",
+            "maxItems": 60,
+            "title": "Groups"
+          },
+          "teachers": {
+            "items": {
+              "$ref": "#/components/schemas/Teacher"
+            },
+            "type": "array",
+            "maxItems": 150,
+            "title": "Teachers"
+          },
+          "subjects": {
+            "items": {
+              "type": "string",
+              "maxLength": 100,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Subjects"
+          },
+          "rooms": {
+            "items": {
+              "type": "string",
+              "maxLength": 100,
+              "minLength": 1
+            },
+            "type": "array",
+            "maxItems": 100,
+            "title": "Rooms"
+          },
+          "assignments": {
+            "items": {
+              "$ref": "#/components/schemas/Assignment"
+            },
+            "type": "array",
+            "maxItems": 1000,
+            "title": "Assignments"
+          }
+        },
+        "type": "object",
+        "required": [
+          "school"
+        ],
+        "title": "Workspace"
+      }
+    }
+  }
+}
