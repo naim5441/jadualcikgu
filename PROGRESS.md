@@ -58,6 +58,4 @@ v0.3.24 reuses the aligned class and day selectors in Studio cetak. The PDF butt
 
 Implementation is in `app.py`, `schedule.py`, `provider.py`, `document_scan.py`, `printing.py`, `migration*.sql` and `static/`. The container, route, deployment and recovery tooling are in `Dockerfile` and `ops/`. Automated regressions are in `tests/`.
 
-The Ubuntu 24.04 host has 2 vCPU, approximately 1.9 GiB RAM and had 17 GiB available disk at preflight. The isolated app saw roughly 99 MiB of container memory after a v0.1 smoke test. This is a point-in-time reading. Caddy was gracefully reloaded on first publication. FluffyBot and Booking health remained HTTP 200, and the ERP management restriction remained HTTP 403 from the external test location. See [test details](TESTING.md).
-
-The pilot uses Caddy because it is the deployed proxy, SQLite because this footprint runs in one bounded process, and a dedicated persistent volume. The existing AI key was supplied through an app-only file mount. Candidate image discovery, full curriculum compliance, alternate schedules, PNG/bulk exports, expanded permissions and relief workflow extensions remain on the roadmap.
+The deployment examples accept the operator's HTTPS origin and Docker network. An optional Compose file mounts an operator-provided AI key. Reverse proxy configuration and school database backups are managed on the host. [Deployment guide](DEPLOYMENT.md)

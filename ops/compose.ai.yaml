@@ -1,0 +1,11 @@
+services:
+  jadualcikgu:
+    environment:
+      DEEPSEEK_KEY_FILE: /run/secrets/deepseek-key
+    volumes:
+      - type: bind
+        source: ${JADUAL_KEY_FILE:?Set JADUAL_KEY_FILE to the path of your AI key file}
+        target: /run/secrets/deepseek-key
+        read_only: true
+        bind:
+          create_host_path: false

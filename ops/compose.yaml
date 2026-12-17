@@ -1,7 +1,9 @@
 name: jadualcikgu
 services:
   jadualcikgu:
-    image: ${JADUAL_IMAGE:-jadualcikgu:0.1.0}
+    image: ${JADUAL_IMAGE:-jadualcikgu:local}
+    build:
+      context: ..
     user: 10001:10001
     init: true
     read_only: true
@@ -16,12 +18,8 @@ services:
       APP_ORIGIN: ${APP_ORIGIN:?Set APP_ORIGIN to the public HTTPS origin}
       APP_PREFIX: ${APP_PREFIX:-/jadualcikgu}
       DATABASE_PATH: /data/jadualcikgu.db
-      DEEPSEEK_BASE_URL: https://api.deepseek.com
-      DEEPSEEK_DEFAULT_MODEL: deepseek-flash
-      DEEPSEEK_KEY_FILE: /run/secrets/deepseek-key
     volumes:
       - records:/data
-      - /opt/jadualcikgu/config/deepseek-key:/run/secrets/deepseek-key:ro
     tmpfs:
       - /tmp:size=8m,mode=1777
     networks: [edge]
@@ -39,4 +37,4 @@ volumes:
 networks:
   edge:
     external: true
-    name: ${EDGE_NETWORK:-fluffyfa-erp_default}
+    name: ${EDGE_NETWORK:?Set EDGE_NETWORK to the reverse proxy network}

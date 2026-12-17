@@ -16,7 +16,7 @@ Administrators create an email-bound, one-time invite for a teacher. The teacher
 
 ## DeepSeek
 
-The application sends requests from the server using the existing FluffyBot credential mounted as a read-only file. It uses `deepseek-flash` for the assistant and the search API for public sources. The application avoids fetching arbitrary URLs on the server. Administrators open the source to verify it and choose the data to apply. Logo upload accepts raster images, limits bytes and dimensions, and re-encodes to PNG.
+The application sends requests from the server using a key provided through its environment or a read-only file mount. It uses `deepseek-flash` for the assistant and the search API for public sources. The application avoids fetching arbitrary URLs on the server. Administrators open the source to verify it and choose the data to apply. Logo upload accepts raster images, limits bytes and dimensions, and re-encodes to PNG.
 
 Guided school discovery submits only the search name and location. Structured AI proposals must match a passage in the corresponding source response. The Malaysian curriculum lookup filters search results to programme authority domains and asks for documents matching the selected grade, programme, academic year, and school type or track. Source quotes must exist in the official document text obtained from search. Missing or unverified amounts are left blank. The timetable interface identifies the provider simply as AI.
 
