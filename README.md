@@ -27,9 +27,34 @@ Use Python 3.12. From this directory, run:
 python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-uvicorn app:app --host 127.0.0.1 --port 8785
 ```
 
-On PowerShell, activate with `.venv\Scripts\Activate.ps1`. Open [the local app](http://127.0.0.1:8785/jadualcikgu/). Set the variables in [.env.example](.env.example) through your shell or your service manager. The application reads the process environment. Generate a one-time invitation with `python app.py invite` using the same database settings as the server.
+On PowerShell, activate with `.venv\Scripts\Activate.ps1` instead of `source .venv/bin/activate`.
+
+### Set up your DeepSeek API key
+
+Create an API key in your DeepSeek account. Paste it into the prompt below to set `DEEPSEEK_API_KEY` in the terminal that will start JadualCikgu. [DeepSeek API Keys](https://platform.deepseek.com/api_keys)
+
+**Bash**
+
+```bash
+read -r -s -p 'DeepSeek API key: ' DEEPSEEK_API_KEY
+printf '\n'
+export DEEPSEEK_API_KEY
+```
+
+**PowerShell**
+
+```powershell
+$key = Read-Host 'DeepSeek API key' -AsSecureString
+$env:DEEPSEEK_API_KEY = [pscredential]::new('DeepSeek', $key).GetNetworkCredential().Password
+Remove-Variable key
+```
+
+For a hosted installation, set `DEEPSEEK_API_KEY` through the service manager or set `DEEPSEEK_KEY_FILE` to a protected file containing the key. The app uses the file when both variables are set. Keep the real key out of Git and leave the credential fields in the tracked `.env.example` blank. [Example configuration](.env.example) · [Deployment guide](DEPLOYMENT.md)
+
+### Start the app
+
+In the same terminal, run `uvicorn app:app --host 127.0.0.1 --port 8785`. Generate a one-time administrator invitation with `python app.py invite` using the same database settings as the server. After signing in as an administrator, open **Pembantu AI** and send a question to verify the key. The timetable solver also works without a key. [Open the local app](http://127.0.0.1:8785/jadualcikgu/)
 
 Run `python -m unittest discover -s tests -v` for the regression suite. Run `python app.py openapi` to regenerate the [API contract](API.openapi.json). See [architecture](ARCHITECTURE.md), [hosting and recovery](DEPLOYMENT.md), [feature roadmap](ROADMAP.md), [progress](PROGRESS.md) and the [Bahasa Melayu guide](PANDUAN.md).
